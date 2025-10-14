@@ -1,0 +1,32 @@
+<div class="container">
+  <h1>Gerenciamento de Professores</h1>
+  <button routerLink="/professores/novo">Novo Professor</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nº Registro</th>
+        <th>Nome Completo</th>
+        <th>Escola</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let prof of professores">
+        <td>{{ prof.numeroRegistro }}</td>
+        <td>{{ prof.nomeCompleto }}</td>
+        <td>{{ prof.escola }}</td>
+        <td>
+            <span [class.ativo]="prof.ativo" [class.inativo]="!prof.ativo">
+                {{ prof.ativo ? 'Ativo' : 'Inativo' }}
+            </span>
+        </td>
+        <td>
+          <button [routerLink]="['/professores/editar', prof.id]">Editar</button>
+          <button (click)="inativar(prof.id!)" *ngIf="prof.ativo">Inativar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

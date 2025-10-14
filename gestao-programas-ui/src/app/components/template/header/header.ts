@@ -1,11 +1,14 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-header',
-  imports: [],
-  templateUrl: './header.html',
-  styleUrl: './header.css'
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './header.html', // Nome do arquivo corrigido
+  styleUrls: ['./header.css']   // Nome do arquivo corrigido
 })
-export class Header {
+export class HeaderComponent {
+  // O conteúdo da classe pode ficar vazio por enquanto
 
 }
