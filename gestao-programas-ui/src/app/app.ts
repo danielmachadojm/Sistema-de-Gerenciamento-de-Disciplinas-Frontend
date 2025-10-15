@@ -1,16 +1,18 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
-import { HeaderComponent } from './components/template/header/header';
 import { NavComponent } from './components/template/nav/nav';
-import { FooterComponent } from './components/template/footer/footer';
+
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatListModule } from '@angular/material/list';
+import { MatToolbarModule } from '@angular/material/toolbar';
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet,
-    HeaderComponent,
     NavComponent,
-    FooterComponent],
+   MatSidenavModule,
+    MatListModule,
+  MatToolbarModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
