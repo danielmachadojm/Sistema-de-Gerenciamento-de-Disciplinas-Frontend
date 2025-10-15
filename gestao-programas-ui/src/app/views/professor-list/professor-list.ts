@@ -3,16 +3,23 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Professor, ProfessorService } from '../../services/professor';
 
+import { MatTableModule } from '@angular/material/table';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+
+
 @Component({
   selector: 'app-professor-list',
   standalone: true,
-  imports: [CommonModule, RouterLink], // Importa o necessário para *ngFor e routerLink
+  imports: [CommonModule, RouterLink, MatTableModule, MatButtonModule, MatIconModule], // Importa o necessário para *ngFor e routerLink
   templateUrl: './professor-list.html',
   styleUrls: ['./professor-list.css']
 })
 export class ProfessorListComponent implements OnInit {
 
   professores: Professor[] = [];
+
+  displayedColumns: string[] = ['numeroRegistro', 'nomeCompleto', 'escola', 'status', 'acoes'];
 
   // O Angular "injeta" uma instância do nosso serviço aqui
   constructor(private professorService: ProfessorService) { }

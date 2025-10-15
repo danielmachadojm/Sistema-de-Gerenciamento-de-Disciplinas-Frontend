@@ -1,32 +1,44 @@
-<div class="container">
-  <h1>Gerenciamento de Professores</h1>
-  <button routerLink="/professores/novo">Novo Professor</button>
+<div class="list-container">
+  <div class="list-header">
+    <h1>Gerenciamento de Professores</h1>
+    <button mat-raised-button color="primary" routerLink="/professores/novo">Novo Professor</button>
+  </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Nº Registro</th>
-        <th>Nome Completo</th>
-        <th>Escola</th>
-        <th>Status</th>
-        <th>Ações</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let prof of professores">
-        <td>{{ prof.numeroRegistro }}</td>
-        <td>{{ prof.nomeCompleto }}</td>
-        <td>{{ prof.escola }}</td>
-        <td>
-            <span [class.ativo]="prof.ativo" [class.inativo]="!prof.ativo">
-                {{ prof.ativo ? 'Ativo' : 'Inativo' }}
-            </span>
-        </td>
-        <td>
-          <button [routerLink]="['/professores/editar', prof.id]">Editar</button>
-          <button (click)="inativar(prof.id!)" *ngIf="prof.ativo">Inativar</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <mat-table [dataSource]="professores" class="mat-elevation-z8">
+
+    <ng-container matColumnDef="numeroRegistro">
+      <mat-header-cell *matHeaderCellDef> Nº Registro </mat-header-cell>
+      <mat-cell *matCellDef="let professor"> {{professor.numeroRegistro}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="nomeCompleto">
+      <mat-header-cell *matHeaderCellDef> Nome Completo </mat-header-cell>
+      <mat-cell *matCellDef="let professor"> {{professor.nomeCompleto}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="escola">
+      <mat-header-cell *matHeaderCellDef> Escola </mat-header-cell>
+      <mat-cell *matCellDef="let professor"> {{professor.escola}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <mat-header-cell *matHeaderCellDef> Status </mat-header-cell>
+      <mat-cell *matCellDef="let professor"> {{professor.ativo ? 'Ativo' : 'Inativo'}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="acoes">
+      <mat-header-cell *matHeaderCellDef> Ações </mat-header-cell>
+      <mat-cell *matCellDef="let professor">
+        <button mat-icon-button color="accent" [routerLink]="['/professores/editar', professor.id]" title="Editar">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="inativar(professor.id!)" *ngIf="professor.ativo" title="Inativar">
+          <mat-icon>toggle_off</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
 </div>

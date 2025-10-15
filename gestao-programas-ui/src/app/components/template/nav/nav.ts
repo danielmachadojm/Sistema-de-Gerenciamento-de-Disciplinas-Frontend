@@ -2,10 +2,12 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router'; // Import para usar o routerLink no HTML
 
+import { MatListModule } from '@angular/material/list';
+
 @Component({
   selector: 'app-nav',
   standalone: true,
-  imports: [CommonModule, RouterLink], // Adicione RouterLink aqui
+  imports: [CommonModule, RouterLink, MatListModule], // Adicione RouterLink aqui
   templateUrl: './nav.html', // Nome do arquivo corrigido
   styleUrls: ['./nav.css']   // Nome do arquivo corrigido
 })

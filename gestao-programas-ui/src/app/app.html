@@ -1,8 +1,19 @@
-<app-header></app-header>
-<app-nav></app-nav>
+<div class="app-container">
 
-<main>
-    <router-outlet></router-outlet>
-</main>
+  <mat-toolbar color="primary" class="app-header">
+    <span>Sistema de Controle de Programas de Disciplinas</span>
+  </mat-toolbar>
 
-<app-footer></app-footer>
+  <mat-sidenav-container class="sidenav-container">
+
+    <mat-sidenav mode="side" opened class="sidenav">
+      <app-nav></app-nav>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content">
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+
+  </mat-sidenav-container>
+
+</div>
