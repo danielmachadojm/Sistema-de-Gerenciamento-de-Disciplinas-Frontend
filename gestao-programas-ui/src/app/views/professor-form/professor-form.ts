@@ -7,7 +7,6 @@ import { ProfessorService } from '../../services/professor';
 @Component({
   selector: 'app-professor-form',
   standalone: true,
-  // Importamos ReactiveFormsModule para trabalhar com formulários
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './professor-form.html',
   styleUrl: './professor-form.css'
@@ -25,7 +24,7 @@ export class ProfessorFormComponent  implements OnInit {
     private route: ActivatedRoute // Para ler parâmetros da URL
   ) {
     this.professorForm = this.fb.group({
-      // Definimos os campos do formulário e suas validações
+      // Definição dos campos do formulário e suas validações
       numeroRegistro: ['', Validators.required],
       nomeCompleto: ['', Validators.required],
       escola: ['', Validators.required],
