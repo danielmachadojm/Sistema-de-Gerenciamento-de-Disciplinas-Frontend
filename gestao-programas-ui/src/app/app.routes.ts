@@ -8,6 +8,9 @@ import { ProfessorListComponent } from './views/professor-list/professor-list';
 import { ProfessorFormComponent } from './views/professor-form/professor-form';
 import { ProfessorHomeComponent } from './views/professor-home/professor-home';
 
+import { DisciplinaListComponent } from './views/disciplina-list/disciplina-list';
+import { DisciplinaFormComponent } from './views/disciplina-form/disciplina-form';
+
 export const routes: Routes = [
   // Rota pública para o login. Ela NÃO usa o layout principal.
   { path: 'login', component: LoginComponent },
@@ -18,9 +21,18 @@ export const routes: Routes = [
     component: MainLayoutComponent, // Usa nosso layout com menu lateral
     canActivate: [authGuard], // O SEGURANÇA FICA AQUI, no portão principal!
     children: [ // Todas as rotas abaixo são "filhas" do layout e estão protegidas
+      
+    //Rotas admin
       { path: 'professores', component: ProfessorListComponent },
       { path: 'professores/novo', component: ProfessorFormComponent },
       { path: 'professores/editar/:id', component: ProfessorFormComponent },
+      
+      // Rotas de disciplina
+      { path: 'disciplinas', component: DisciplinaListComponent },
+      { path: 'disciplinas/novo', component: DisciplinaFormComponent },
+      { path: 'disciplinas/editar/:id', component: DisciplinaFormComponent },
+
+      //rota do professor
       { path: 'home-professor', component: ProfessorHomeComponent },
 
       // Se o usuário logado chegar em uma rota vazia, redireciona para professores.
