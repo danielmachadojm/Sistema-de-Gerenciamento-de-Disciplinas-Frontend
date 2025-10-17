@@ -5,6 +5,12 @@
     <span>Gerenciar Professores</span>
   </a>
 
+  <a *ngIf="authService.isAdmin()" mat-list-item routerLink="/disciplinas" routerLinkActive="active">
+    <mat-icon>book</mat-icon>
+    <span>Gerenciar Disciplinas</span>
+  </a>
+
+
   <a *ngIf="authService.isProfessor()" mat-list-item routerLink="/home-professor" routerLinkActive="active">
     <mat-icon>home</mat-icon>
     <span>Minhas Disciplinas</span>
@@ -17,5 +23,5 @@
     <mat-icon>exit_to_app</mat-icon>
     <span>Sair do Sistema</span>
   </a>
-
+  
 </mat-nav-list>

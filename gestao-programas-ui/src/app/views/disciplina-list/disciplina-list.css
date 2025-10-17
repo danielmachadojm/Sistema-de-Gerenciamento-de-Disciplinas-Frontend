@@ -1,0 +1,25 @@
+/* src/app/views/disciplina-list/disciplina-list.css */
+
+.list-container {
+  padding: 16px;
+  background-color: var(--surface-color);
+  border-radius: 8px;
+}
+
+/* A ESTILIZAÇÃO DA NOSSA "PRATELEIRA" */
+.list-header {
+  display: flex;                /* Ativa o modo de layout flexível */
+  justify-content: space-between; /* A MÁGICA: empurra os itens para as extremidades opostas */
+  align-items: center;          /* Alinha verticalmente os itens no centro */
+  margin-bottom: 20px;          /* Adiciona um espaço abaixo do cabeçalho */
+}
+
+.list-header h1 {
+  margin: 0;
+  color: var(--primary-color-dark);
+  font-size: 24px;
+}
+
+mat-table {
+  width: 100%;
+}

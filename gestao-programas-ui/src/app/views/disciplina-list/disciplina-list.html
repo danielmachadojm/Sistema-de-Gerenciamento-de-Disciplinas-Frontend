@@ -1,0 +1,43 @@
+<div class="list-container">
+  <div class="list-header">
+    <h1>Gerenciamento de Disciplinas</h1>
+    <button mat-raised-button color="primary" routerLink="/disciplinas/novo">Nova Disciplina</button>
+  </div>
+
+  <mat-table [dataSource]="disciplinas" class="mat-elevation-z8">
+    <ng-container matColumnDef="sigla">
+      <mat-header-cell *matHeaderCellDef> Sigla </mat-header-cell>
+      <mat-cell *matCellDef="let disc"> {{disc.sigla}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="nome">
+      <mat-header-cell *matHeaderCellDef> Nome da Disciplina </mat-header-cell>
+      <mat-cell *matCellDef="let disc"> {{disc.nome}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="cargaHoraria">
+      <mat-header-cell *matHeaderCellDef> C. Horária </mat-header-cell>
+      <mat-cell *matCellDef="let disc"> {{disc.cargaHoraria}}h </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="tipo">
+      <mat-header-cell *matHeaderCellDef> Tipo </mat-header-cell>
+      <mat-cell *matCellDef="let disc"> {{disc.tipo}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="acoes">
+      <mat-header-cell *matHeaderCellDef> Ações </mat-header-cell>
+      <mat-cell *matCellDef="let disc">
+        <button mat-icon-button color="accent" [routerLink]="['/disciplinas/editar', disc.id]" title="Editar">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="delete(disc.id!)" title="Excluir">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
+</div>
