@@ -1,0 +1,11 @@
+a.mat-mdc-list-item {
+  color: var(--text-color);
+  transition: background-color 0.2s;
+}
+
+a.mat-mdc-list-item.active,
+a.mat-mdc-list-item:hover {
+  background-color: var(--primary-color-light);
+  color: var(--primary-color-dark);
+  font-weight: 500;
+}

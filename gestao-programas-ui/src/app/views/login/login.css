@@ -1,0 +1,28 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Ocupa 100% da altura da tela */
+  background-color: var(--background-color); /* Usa a cor de fundo global que definimos */
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.error-message {
+  color: var(--warn-color); /* Usa a cor de alerta global */
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+mat-card-actions {
+  padding: 0 16px 16px 16px !important;
+}
