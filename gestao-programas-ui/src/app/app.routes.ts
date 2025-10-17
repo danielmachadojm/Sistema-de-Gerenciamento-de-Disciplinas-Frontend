@@ -11,15 +11,18 @@ import { ProfessorHomeComponent } from './views/professor-home/professor-home';
 import { DisciplinaListComponent } from './views/disciplina-list/disciplina-list';
 import { DisciplinaFormComponent } from './views/disciplina-form/disciplina-form';
 
+import { MatrizListComponent } from './views/matriz-list/matriz-list';
+import { MatrizFormComponent } from './views/matriz-form/matriz-form';
+
 export const routes: Routes = [
   // Rota pública para o login. Ela NÃO usa o layout principal.
   { path: 'login', component: LoginComponent },
 
   // Esta é a rota "PAI" que define a área segura do sistema.
   { 
-    path: '', // Corresponde à raiz do site após o login
-    component: MainLayoutComponent, // Usa nosso layout com menu lateral
-    canActivate: [authGuard], // O SEGURANÇA FICA AQUI, no portão principal!
+    path: '', 
+    component: MainLayoutComponent, 
+    canActivate: [authGuard], // O SEGURANÇA FICA AQUI
     children: [ // Todas as rotas abaixo são "filhas" do layout e estão protegidas
       
     //Rotas admin
@@ -31,6 +34,11 @@ export const routes: Routes = [
       { path: 'disciplinas', component: DisciplinaListComponent },
       { path: 'disciplinas/novo', component: DisciplinaFormComponent },
       { path: 'disciplinas/editar/:id', component: DisciplinaFormComponent },
+
+      //Rotas de Matriz
+      { path: 'matrizes', component: MatrizListComponent },
+      { path: 'matrizes/novo', component: MatrizFormComponent },
+      { path: 'matrizes/editar/:id', component: MatrizFormComponent },
 
       //rota do professor
       { path: 'home-professor', component: ProfessorHomeComponent },
