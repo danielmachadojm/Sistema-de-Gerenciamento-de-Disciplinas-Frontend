@@ -1,23 +1,29 @@
-<div class="container">
-  <h1>{{ isEditMode ? 'Editar Professor' : 'Novo Professor' }}</h1>
+<div class="form-container">
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Editar Professor' : 'Novo Professor' }}</h1>
+  </div>
 
   <form [formGroup]="professorForm" (ngSubmit)="onSubmit()">
-    <div>
+
+    <div class="form-field">
       <label for="numeroRegistro">Número de Registro:</label>
-      <input id="numeroRegistro" type="text" formControlName="numeroRegistro">
+      <input id="numeroRegistro" type="text" formControlName="numeroRegistro" placeholder="Ex: 123456">
     </div>
 
-    <div>
+    <div class="form-field">
       <label for="nomeCompleto">Nome Completo:</label>
-      <input id="nomeCompleto" type="text" formControlName="nomeCompleto">
+      <input id="nomeCompleto" type="text" formControlName="nomeCompleto" placeholder="Digite o nome completo">
     </div>
 
-    <div>
+    <div class="form-field">
       <label for="escola">Escola:</label>
-      <input id="escola" type="text" formControlName="escola">
+      <input id="escola" type="text" formControlName="escola" placeholder="Digite o nome da escola">
     </div>
 
-    <button type="submit" [disabled]="!professorForm.valid">Salvar</button>
-    <button type="button" routerLink="/professores">Cancelar</button>
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" routerLink="/professores">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="!professorForm.valid">Salvar</button>
+    </div>
+
   </form>
 </div>
