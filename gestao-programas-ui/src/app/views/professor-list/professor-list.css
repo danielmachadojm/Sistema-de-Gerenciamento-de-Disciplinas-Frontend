@@ -1,6 +1,7 @@
 .list-container {
   padding: 16px;
-  background-color: var(--surface-color); /* Fundo branco para o container */
+  
+  background-color: var(--surface-color);
   border-radius: 8px;
 }
 
@@ -13,7 +14,7 @@
 
 .list-header h1 {
   margin: 0;
-  color: var(--primary-color-dark);
+  color: var(--primary-color);
   font-size: 24px;
 }
 
@@ -26,4 +27,26 @@ mat-table {
   background-color: var(--background-color);
   color: var(--text-color);
   font-weight: 500;
+}
+
+/* --- Estilos copiados do professor-form.css para o botão "Novo Professor" --- */
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px; /* Ajuste o tamanho da fonte se necessário */
+  font-weight: 500;
+  text-transform: uppercase; /* Adicionado para manter consistência */
+}
+
+.btn-primary {
+  background-color: #3d0052; 
+  color: white;
+  transition: background-color 0.2s; /* Efeito suave ao passar o mouse */
+}
+
+.btn-primary:hover {
+  background-color: #5a007a; /* Um tom um pouco mais claro para o hover */
 }
