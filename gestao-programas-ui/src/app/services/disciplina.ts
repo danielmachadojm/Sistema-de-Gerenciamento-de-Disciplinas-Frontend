@@ -17,7 +17,7 @@ export interface Disciplina {
 export class DisciplinaService {
   private apiUrl = 'URL_DA_SUA_API/disciplinas';
 
-  // Dados falsos para teste, já com os novos campos
+  // Dados falsos para teste
   private mockDisciplinas: Disciplina[] = [
     { id: 1, sigla: 'CALC1', nome: 'Cálculo I', cargaHoraria: 90, tipo: 'Presencial', classificacao: 'Teórica' },
     { id: 2, sigla: 'ALG1', nome: 'Algoritmos e Estrutura de Dados', cargaHoraria: 120, tipo: 'Presencial', classificacao: 'Prática' },
@@ -58,5 +58,15 @@ export class DisciplinaService {
     // return this.http.delete(`${this.apiUrl}/${id}`); // <- CÓDIGO REAL
     this.mockDisciplinas = this.mockDisciplinas.filter(d => d.id !== id);
     return of({});
+  }
+
+  //BUSCAR VÁRIAS DISCIPLINAS
+  getDisciplinasByIds(ids: number[]): Observable<Disciplina[]> {
+    // Na nossa simulação, usamos 'filter' e 'includes' para encontrar
+    // todas as disciplinas cujo ID está na lista de IDs fornecida.
+    const disciplinasFiltradas = this.mockDisciplinas.filter(
+      disciplina => ids.includes(disciplina.id!)
+    );
+    return of(disciplinasFiltradas);
   }
 }

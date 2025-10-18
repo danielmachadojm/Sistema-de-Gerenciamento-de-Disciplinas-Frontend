@@ -4,7 +4,6 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth';
 
-// Imports dos componentes do Angular Material que vamos usar
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -14,7 +13,6 @@ import { MatIconModule } from '@angular/material/icon';
 @Component({
   selector: 'app-login',
   standalone: true,
-  // Adicionamos todos os módulos necessários para o formulário e estilo
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -52,14 +50,14 @@ export class LoginComponent {
         console.log('Perfil do usuário logado:', role);
 
         if (role === 'ADMIN') {
-          console.log('Navegando para /professores...');
+
           this.router.navigate(['/professores']);
         } else if (role === 'PROFESSOR') {
-          // ESTE BLOCO DEVE SER EXECUTADO
-          console.log('Navegando para /home-professor...');
+          
+          
           this.router.navigate(['/home-professor']);
         } else {
-          console.error('Perfil não reconhecido! Fazendo logout forçado.');
+          
           this.authService.logout();
         }
       },

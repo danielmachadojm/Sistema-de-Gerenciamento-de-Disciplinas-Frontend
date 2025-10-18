@@ -55,8 +55,13 @@
     </mat-card-content>
 
     <mat-card-actions class="form-actions">
-      <button mat-stroked-button color="primary" routerLink="/home-professor">Cancelar</button>
-      <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!programaForm.valid">Salvar Programa</button>
-    </mat-card-actions>
+  <button mat-stroked-button color="primary" routerLink="/home-professor">Cancelar</button>
+  
+  <button mat-stroked-button color="accent" (click)="gerarPdf()" [disabled]="!programaForm.valid" title="Gerar uma versão PDF do programa">
+    Gerar PDF
+  </button>
+
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!programaForm.valid">Salvar Programa</button>
+</mat-card-actions>
   </mat-card>
 </div>

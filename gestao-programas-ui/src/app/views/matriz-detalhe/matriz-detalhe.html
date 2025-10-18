@@ -1,0 +1,34 @@
+<div class="list-container">
+  <div *ngIf="isLoading" class="spinner-container">
+    <mat-spinner></mat-spinner>
+  </div>
+  <div *ngIf="!isLoading && matriz">
+    <div class="list-header">
+      <h1>Disciplinas da Matriz: {{ matriz.nome }}</h1>
+    </div>
+    <mat-table [dataSource]="disciplinas" class="mat-elevation-z8">
+      <ng-container matColumnDef="sigla">
+        <mat-header-cell *matHeaderCellDef>Sigla</mat-header-cell>
+        <mat-cell *matCellDef="let disc">{{disc.sigla}}</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="nome">
+        <mat-header-cell *matHeaderCellDef>Nome da Disciplina</mat-header-cell>
+        <mat-cell *matCellDef="let disc">{{disc.nome}}</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="cargaHoraria">
+        <mat-header-cell *matHeaderCellDef>C. Horária</mat-header-cell>
+        <mat-cell *matCellDef="let disc">{{disc.cargaHoraria}}h</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="acoes">
+        <mat-header-cell *matHeaderCellDef>Ações</mat-header-cell>
+        <mat-cell *matCellDef="let disc">
+          <button mat-raised-button color="primary" [routerLink]="['/matriz', matriz.id, 'disciplina', disc.id, 'programa']">
+            Editar Programa
+          </button>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+  </div>
+</div>
