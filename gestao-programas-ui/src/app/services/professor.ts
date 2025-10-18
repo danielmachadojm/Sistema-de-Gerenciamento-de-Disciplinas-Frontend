@@ -68,4 +68,15 @@ export class ProfessorService {
     }
     return of({});
    }
+
+   // <<< NOVO MÉTODO ADICIONADO AQUI >>>
+   // Ativar um professor
+   ativarProfessor(id: number): Observable<any> {
+    // return this.http.patch(`${this.apiUrl}/${id}/ativar`, {}); // <- CÓIGO REAL
+    const professor = this.mockProfessores.find(p => p.id === id);
+    if (professor) {
+      professor.ativo = true;
+    }
+    return of({});
+   }
 }

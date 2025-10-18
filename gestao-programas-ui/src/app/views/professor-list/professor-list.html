@@ -29,12 +29,18 @@
     <ng-container matColumnDef="acoes">
       <mat-header-cell *matHeaderCellDef> Ações </mat-header-cell>
       <mat-cell *matCellDef="let professor">
+        
         <button mat-icon-button color="accent" [routerLink]="['/professores/editar', professor.id]" title="Editar">
           <mat-icon>edit</mat-icon>
         </button>
-        <button mat-icon-button color="warn" (click)="inativar(professor.id!)" *ngIf="professor.ativo" title="Inativar">
-          <mat-icon>toggle_off</mat-icon>
-        </button>
+        
+        <mat-slide-toggle
+          [checked]="professor.ativo"
+          color="primary"
+          [title]="professor.ativo ? 'Clique para Inativar' : 'Clique para Ativar'"
+          (change)="onStatusChange(professor, $event)">
+        </mat-slide-toggle>
+
       </mat-cell>
     </ng-container>
 
