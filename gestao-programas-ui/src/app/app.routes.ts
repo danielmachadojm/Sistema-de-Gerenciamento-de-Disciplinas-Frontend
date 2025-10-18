@@ -14,6 +14,8 @@ import { DisciplinaFormComponent } from './views/disciplina-form/disciplina-form
 import { MatrizListComponent } from './views/matriz-list/matriz-list';
 import { MatrizFormComponent } from './views/matriz-form/matriz-form';
 
+import { ProgramaFormComponent } from './views/programa-form/programa-form';
+
 export const routes: Routes = [
   // Rota pública para o login. Ela NÃO usa o layout principal.
   { path: 'login', component: LoginComponent },
@@ -42,6 +44,8 @@ export const routes: Routes = [
 
       //rota do professor
       { path: 'home-professor', component: ProfessorHomeComponent },
+
+      { path: 'programa/gerenciar/:id', component: ProgramaFormComponent },
 
       // Se o usuário logado chegar em uma rota vazia, redireciona para professores.
       { path: '', redirectTo: 'professores', pathMatch: 'full' },

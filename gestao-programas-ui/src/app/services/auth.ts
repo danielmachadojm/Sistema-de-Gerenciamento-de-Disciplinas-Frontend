@@ -21,13 +21,18 @@ export class AuthService {
       localStorage.setItem('authToken', fakeToken);
       localStorage.setItem('userRole', role);
 
+      // Se for um professor, simulamos que é o professor com ID = 1
+      if (role === 'PROFESSOR') {
+        localStorage.setItem('professorId', '1'); 
+      }
+
       return of({ token: fakeToken, role: role });
     } else {
       return throwError(() => new Error('Credenciais inválidas'));
     }
   }
 
-    // --- CÓDIGO REAL PARA QUANDO A API ESTIVER PRONTA (DEIXE COMENTADO) ---
+    // --- CÓDIGO REAL PARA QUANDO A API ESTIVER PRONTA (DEIXE COMENTADO POR ENQUANTO) ---
     // return this.http.post<any>(this.apiUrl, credentials).pipe(
     //   tap(response => {
     //     // A API geralmente retorna um "token" e o perfil do usuário.
@@ -50,6 +55,12 @@ export class AuthService {
   // Confirma que este método existe para ler o perfil salvo
   getUserRole(): string | null {
     return localStorage.getItem('userRole');
+  }
+
+  // Retorna o ID do professor logado, ou null se não houver
+  getLoggedInProfessorId(): number | null {
+    const id = localStorage.getItem('professorId');
+    return id ? Number(id) : null;
   }
 
   // Retorna true se o perfil do usuário for 'ADMIN', caso contrário, false.

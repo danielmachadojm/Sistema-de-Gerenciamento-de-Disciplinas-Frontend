@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs'; // 'of' é para simular uma resposta da API
 
-// Interface para definir a "forma" dos dados de um professor
 export interface Professor {
   id?: number;
   numeroRegistro: string;
@@ -15,7 +14,7 @@ export interface Professor {
   providedIn: 'root'
 })
 export class ProfessorService {
-  // A URL base da sua API. Devs back-end devem passar isso.
+  // A URL base da API. Devs back-end devem passar isso.
   // Exemplo: 'http://localhost:8080/api/professores'
   private apiUrl = 'URL_DA_SUA_API/professores';
 

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 
-// A Interface (o "molde" da Matriz)
+// A Interface ("molde" da Matriz)
 export interface Matriz {
   id?: number;
   nome: string;
@@ -51,4 +51,17 @@ export class MatrizService {
   createMatriz(matriz: Matriz): Observable<Matriz> { const newId = Math.max(0, ...this.mockMatrizes.map(m => m.id!)) + 1; const newMatriz = { ...matriz, id: newId }; this.mockMatrizes.push(newMatriz); return of(newMatriz); }
   updateMatriz(id: number, matriz: Matriz): Observable<Matriz> { const index = this.mockMatrizes.findIndex(m => m.id === id); if (index > -1) { this.mockMatrizes[index] = { ...matriz, id }; } return of(this.mockMatrizes[index]); }
   deleteMatriz(id: number): Observable<any> { this.mockMatrizes = this.mockMatrizes.filter(m => m.id !== id); return of({}); }
+
+   
+  getMatrizesByProfessorId(professorId: number): Observable<Matriz[]> {
+    // Seria uma chamada de API: 
+    // return this.http.get<Matriz[]>(`${this.apiUrl}?coordenadorId=${professorId}`);
+
+    // Na nossa simulação, usamos o método 'filter' do JavaScript
+    const matrizesDoProfessor = this.mockMatrizes.filter(
+      matriz => matriz.idProfessorCoordenador === professorId
+    );
+    return of(matrizesDoProfessor);
+  }
+
 }

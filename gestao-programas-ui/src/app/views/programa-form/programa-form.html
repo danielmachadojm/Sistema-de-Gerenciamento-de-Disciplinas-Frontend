@@ -1,0 +1,62 @@
+<div class="form-container">
+  <div *ngIf="isLoading" class="spinner-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <mat-card *ngIf="!isLoading">
+    <mat-card-header>
+      <mat-card-title>Programa da Disciplina: {{ disciplina?.nome }}</mat-card-title>
+      <mat-card-subtitle>Preencha os campos abaixo com o plano de ensino detalhado.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="programaForm" (ngSubmit)="onSubmit()">
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Ementa</mat-label>
+          <textarea matInput formControlName="ementa" rows="4"></textarea>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Objetivo Geral</mat-label>
+          <textarea matInput formControlName="objetivoGeral" rows="4"></textarea>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Objetivos Específicos</mat-label>
+          <textarea matInput formControlName="objetivosEspecificos" rows="6"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Conteúdo Programático</mat-label>
+          <textarea matInput formControlName="conteudoProgramatico" rows="8"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Metodologia de Ensino</mat-label>
+          <textarea matInput formControlName="metodologia" rows="4"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Critérios de Avaliação</mat-label>
+          <textarea matInput formControlName="avaliacao" rows="4"></textarea>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Bibliografia Básica</mat-label>
+          <textarea matInput formControlName="bibliografiaBasica" rows="4"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Bibliografia Complementar</mat-label>
+          <textarea matInput formControlName="bibliografiaComplementar" rows="4"></textarea>
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions class="form-actions">
+      <button mat-stroked-button color="primary" routerLink="/home-professor">Cancelar</button>
+      <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!programaForm.valid">Salvar Programa</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

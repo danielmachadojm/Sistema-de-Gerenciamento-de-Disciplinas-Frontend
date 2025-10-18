@@ -1,11 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-// Ferramentas para testar requisições HTTP sem uma API real
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
-
-// Importe o serviço e a interface que você quer testar
 import { Professor, ProfessorService } from './professor';
 
-// Bloco principal que agrupa os testes para o ProfessorService
 describe('ProfessorService', () => {
   let service: ProfessorService;
   let httpTestingController: HttpTestingController; // Um "controlador" para nossas falsas requisições HTTP
@@ -61,7 +57,7 @@ describe('ProfessorService', () => {
     // 3. Agora, usamos o controlador para "capturar" a requisição pendente.
     // Esperamos que uma requisição tenha sido feita para esta URL específica.
     const req = httpTestingController.expectOne(service['apiUrl']);
-
+  
     // Verificamos se o método da requisição foi um GET.
     expect(req.request.method).toEqual('GET');
 
