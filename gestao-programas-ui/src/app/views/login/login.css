@@ -1,14 +1,39 @@
 .login-container {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 100vh; /* Ocupa 100% da altura da tela */
-  background-color: var(--background-color); /* Usa a cor de fundo global que definimos */
+  height: 100vh; 
+  background-color: var(--background-color); 
+}
+
+.login-title{
+  font-size: 50px;
+  font-weight: 900;
+  color: #8A2BE2;
+  margin-bottom: 150px;
 }
 
 .login-card {
   width: 100%;
   max-width: 400px;
+}
+
+.mat-card-title{
+  color: #3d0052;
+  font-weight: bolder;
+}
+
+.mat-card-subtitle {
+  font-size: 14px;
+  font-weight: lighter;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.mat-label{
+  font-size: 18px;
+  font-weight: 300;
 }
 
 .full-width {
@@ -25,4 +50,9 @@
 
 mat-card-actions {
   padding: 0 16px 16px 16px !important;
+}
+
+.login-card button.mat-primary {
+  color: #8A2BE2; 
+  font-weight: bold;
 }

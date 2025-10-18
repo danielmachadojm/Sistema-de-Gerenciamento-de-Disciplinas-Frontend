@@ -9,6 +9,12 @@
   flex-shrink: 0;
 }
 
+.main-title {
+  font-size: 30px;
+  font-weight: bold;
+  color: #8A2BE2
+}
+
 .sidenav-container {
   /* Faz o container do sidenav ocupar todo o espaço restante */
   flex-grow: 1;

@@ -1,50 +1,42 @@
-<mat-card>
-  <mat-card-header>
-    <mat-card-title>{{ isEditMode ? 'Editar Disciplina' : 'Nova Disciplina' }}</mat-card-title>
-  </mat-card-header>
+<div class="form-container">
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Editar Disciplina' : 'Nova Disciplina' }}</h1>
+  </div>
 
-  <mat-card-content>
-    <form [formGroup]="disciplinaForm" (ngSubmit)="onSubmit()">
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="form-field">
-          <mat-label>Sigla</mat-label>
-          <input matInput formControlName="sigla">
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="form-field">
-          <mat-label>Carga Horária</mat-label>
-          <input matInput formControlName="cargaHoraria" type="number">
-        </mat-form-field>
-      </div>
+  <form [formGroup]="disciplinaForm" (ngSubmit)="onSubmit()">
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Nome da Disciplina</mat-label>
-        <input matInput formControlName="nome">
-      </mat-form-field>
+    <div class="form-field">
+      <label for="sigla">Sigla:</label>
+      <input id="sigla" type="text" formControlName="sigla">
+    </div>
 
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="form-field">
-          <mat-label>Tipo</mat-label>
-          <mat-select formControlName="tipo">
-            <mat-option *ngFor="let tipo of tipos" [value]="tipo">
-              {{tipo}}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
+    <div class="form-field">
+      <label for="nome">Nome da Disciplina:</label>
+      <input id="nome" type="text" formControlName="nome">
+    </div>
 
-        <mat-form-field appearance="outline" class="form-field">
-          <mat-label>Classificação</mat-label>
-          <mat-select formControlName="classificacao">
-            <mat-option *ngFor="let class of classificacoes" [value]="class">
-              {{class}}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
-    </form>
-  </mat-card-content>
+    <div class="form-field">
+      <label for="cargaHoraria">Carga Horária:</label>
+      <input id="cargaHoraria" type="number" formControlName="cargaHoraria">
+    </div>
 
-  <mat-card-actions class="form-actions">
-    <button mat-stroked-button color="primary" routerLink="/disciplinas">Cancelar</button>
-    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!disciplinaForm.valid">Salvar</button>
-  </mat-card-actions>
-</mat-card>
+    <div class="form-field">
+      <label for="tipo">Tipo:</label>
+      <select id="tipo" formControlName="tipo">
+        <option *ngFor="let tipo of tipos" [value]="tipo">{{tipo}}</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="classificacao">Classificação:</label>
+      <select id="classificacao" formControlName="classificacao">
+        <option *ngFor="let class of classificacoes" [value]="class">{{class}}</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" routerLink="/disciplinas">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="!disciplinaForm.valid">Salvar</button>
+    </div>
+  </form>
+</div>
