@@ -1,34 +1,59 @@
-/* Ajustes para o card se parecer com os outros containers */
-mat-card {
-  max-width: 800px;
+/* Estilos copiados de professor-form.css para padronização */
+.form-container {
+  padding: 16px;
+  background-color: var(--surface-color);
+  border-radius: 8px;
+  max-width: 700px;
   margin: 20px auto;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-.full-width {
-  width: 100%;
-}
-
-.form-row {
+.form-header {
   display: flex;
-  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.form-header h1 {
+  margin: 0;
+  color: #8A2BE2;
+  font-size: 24px;
 }
 
 .form-field {
-  flex: 1;
-}
-
-mat-card-content {
+  margin-bottom: 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
-/* --- ESTILOS DOS BOTÕES --- */
+.form-field label {
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.form-field input,
+.form-field select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
 .form-actions {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  padding: 0 16px 16px 16px;
+  margin-top: 24px;
 }
 
 .btn {
@@ -38,7 +63,6 @@ mat-card-content {
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
-  text-transform: uppercase;
 }
 
 .btn-primary {

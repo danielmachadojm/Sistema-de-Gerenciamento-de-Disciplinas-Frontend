@@ -21,7 +21,8 @@ export class NavComponent {
 
   // Chama o método de logout do nosso serviço
   logout(): void {
-    this.authService.logout();
+    if (confirm('Tem certeza que deseja sair?'))
+      this.authService.logout();
   }
 
 }

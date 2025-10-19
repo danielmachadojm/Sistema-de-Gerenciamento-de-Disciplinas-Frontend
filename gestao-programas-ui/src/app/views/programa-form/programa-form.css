@@ -1,5 +1,11 @@
+/* Estilos padronizados para formulários */
 .form-container {
   padding: 16px;
+  background-color: var(--surface-color);
+  border-radius: 8px;
+  max-width: 700px;
+  margin: 20px auto;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .spinner-container {
@@ -7,26 +13,83 @@
   justify-content: center;
   align-items: center;
   padding: 50px;
+  font-size: 18px;
+  color: var(--primary-color);
 }
 
-.full-width {
-  width: 100%;
+.form-header {
+  margin-bottom: 24px;
 }
 
-mat-card-content {
+.form-header h1 {
+  margin: 0;
+  color: #8A2BE2;
+  font-size: 24px;
+}
+
+.form-field {
+  margin-bottom: 16px;
   display: flex;
   flex-direction: column;
-  gap: 15px; /* Aumenta o espaço entre os campos */
 }
 
-/* Permite que o usuário redimensione verticalmente as áreas de texto */
-textarea {
+.form-field label {
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.form-field textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
   resize: vertical;
+}
+
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
 }
 
 .form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
-  padding: 0 16px 16px 16px;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  background-color: #3d0052;
+  color: white;
+}
+
+.btn-primary:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 1px solid #ccc;
+}
+
+/* Estilo para o botão "Gerar PDF" */
+.btn-accent {
+  background-color: var(--accent-color);
+  color: white;
 }
