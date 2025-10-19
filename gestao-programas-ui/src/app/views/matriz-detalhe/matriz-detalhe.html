@@ -22,7 +22,7 @@
       <ng-container matColumnDef="acoes">
         <mat-header-cell *matHeaderCellDef>Ações</mat-header-cell>
         <mat-cell *matCellDef="let disc">
-          <button mat-raised-button color="primary" [routerLink]="['/matriz', matriz.id, 'disciplina', disc.id, 'programa']">
+          <button class="btn btn-primary" [routerLink]="['/matriz', matriz.id, 'disciplina', disc.id, 'programa']">
             Editar Programa
           </button>
         </mat-cell>

@@ -18,7 +18,7 @@
     <ng-container matColumnDef="acoes">
       <mat-header-cell *matHeaderCellDef> Ações </mat-header-cell>
       <mat-cell *matCellDef="let matriz">
-        <button mat-raised-button color="primary" [routerLink]="['/matriz/detalhe', matriz.id]">
+        <button class="btn btn-primary" [routerLink]="['/matriz/detalhe', matriz.id]">
           Ver Disciplinas
         </button>
       </mat-cell>
