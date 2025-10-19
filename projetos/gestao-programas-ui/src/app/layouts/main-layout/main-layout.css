@@ -1,0 +1,31 @@
+.app-container {
+  display: flex;
+  flex-direction: column; /* Organiza os itens em uma coluna (header em cima, sidenav embaixo) */
+  height: 100vh; /* Ocupa 100% da altura da tela */
+}
+
+.app-header {
+  /* Garante que o cabeçalho não encolha */
+  flex-shrink: 0;
+}
+
+.main-title {
+  font-size: 30px;
+  font-weight: bold;
+  color: #8A2BE2
+}
+
+.sidenav-container {
+  /* Faz o container do sidenav ocupar todo o espaço restante */
+  flex-grow: 1;
+  height: 100%;
+}
+
+.sidenav {
+  width: 250px;
+}
+
+.content {
+  /* Adiciona um espaçamento interno no conteúdo principal */
+  padding: 24px;
+}

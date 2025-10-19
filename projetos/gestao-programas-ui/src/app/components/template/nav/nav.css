@@ -1,0 +1,47 @@
+/* Faz a lista de navegação ocupar toda a altura e se tornar um container flex */
+mat-nav-list {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0; /* Remove padding padrão que pode atrapalhar */
+}
+
+/* Estilos para os links normais da navegação */
+a.mat-mdc-list-item {
+  color: var(--text-color);
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+a.mat-mdc-list-item mat-icon {
+  margin-right: 16px;
+  margin-bottom: -4px;
+}
+
+a.mat-mdc-list-item.active,
+a.mat-mdc-list-item:hover {
+  background-color: var(--primary-color-light);
+  color: var(--primary-color-dark);
+  font-weight: 500;
+  border-radius: 0; /* ADICIONE ESTA LINHA */
+}
+
+
+/* --- AQUI A MÁGICA ACONTECE --- */
+
+/* 1. Empurra o item de logout para o final do container */
+.logout-item {
+  margin-top: auto;
+}
+
+/* 2. Estiliza o texto e ícone do item de logout para serem vermelhos */
+.logout-item, .logout-item mat-icon {
+  color: var(--warn-color) !important; /* Usa a variável de cor de aviso (vermelho) */
+  font-weight: 500;
+}
+
+/* 3. (Opcional) Adiciona um efeito de hover sutil para o item de logout */
+.logout-item:hover {
+  background-color: rgba(244, 67, 54, 0.534) !important; /* Fundo vermelho bem claro */
+}
