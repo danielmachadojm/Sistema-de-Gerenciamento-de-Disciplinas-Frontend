@@ -1,0 +1,29 @@
+<div class="list-container">
+  <div class="list-header">
+    <h1>Minhas Matrizes Coordenadas</h1>
+  </div>
+  <mat-table *ngIf="minhasMatrizes.length > 0" [dataSource]="minhasMatrizes" class="mat-elevation-z8">
+    <ng-container matColumnDef="nomeMatriz">
+      <mat-header-cell *matHeaderCellDef> Nome da Matriz </mat-header-cell>
+      <mat-cell *matCellDef="let matriz"> {{matriz.nome}} </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="periodoIngresso">
+      <mat-header-cell *matHeaderCellDef> Período de Ingresso </mat-header-cell>
+      <mat-cell *matCellDef="let matriz"> {{matriz.periodoIngresso}} </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="turno">
+      <mat-header-cell *matHeaderCellDef> Turno </mat-header-cell>
+      <mat-cell *matCellDef="let matriz"> {{matriz.turno}} </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="acoes">
+      <mat-header-cell *matHeaderCellDef> Ações </mat-header-cell>
+      <mat-cell *matCellDef="let matriz">
+        <button mat-raised-button color="primary" [routerLink]="['/matriz/detalhe', matriz.id]">
+          Ver Disciplinas
+        </button>
+      </mat-cell>
+    </ng-container>
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
+</div>

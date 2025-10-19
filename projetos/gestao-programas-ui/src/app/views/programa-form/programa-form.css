@@ -1,0 +1,32 @@
+.form-container {
+  padding: 16px;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+mat-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Aumenta o espaço entre os campos */
+}
+
+/* Permite que o usuário redimensione verticalmente as áreas de texto */
+textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 16px 16px 16px;
+}

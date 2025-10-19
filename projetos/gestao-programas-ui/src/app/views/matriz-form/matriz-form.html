@@ -1,0 +1,71 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>{{ isEditMode ? 'Editar Matriz Curricular' : 'Nova Matriz Curricular' }}</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="matrizForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nome da Matriz</mat-label>
+        <input matInput formControlName="nome" placeholder="Ex: Matriz 2025.1 do curso de ADS">
+      </mat-form-field>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Período de Ingresso</mat-label>
+          <input matInput formControlName="periodoIngresso" placeholder="Ex: 2025.1">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Professor Coordenador</mat-label>
+          <mat-select formControlName="idProfessorCoordenador">
+            <mat-option *ngFor="let prof of professores" [value]="prof.id">
+              {{prof.nomeCompleto}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Turno</mat-label>
+          <mat-select formControlName="turno">
+            <mat-option *ngFor="let t of turnos" [value]="t">{{t}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Campus</mat-label>
+          <input matInput formControlName="campus">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Habilitação</mat-label>
+          <mat-select formControlName="habilitacao">
+            <mat-option *ngFor="let h of habilitacoes" [value]="h">{{h}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field"><mat-label>Horas Ativ. Comp.</mat-label><input matInput type="number" formControlName="horasAtividadesComp"></mat-form-field>
+        <mat-form-field appearance="outline" class="form-field"><mat-label>Horas Disc. Obrig.</mat-label><input matInput type="number" formControlName="horasDisciplinasObrig"></mat-form-field>
+        <mat-form-field appearance="outline" class="form-field"><mat-label>Horas Disc. Extras</mat-label><input matInput type="number" formControlName="horasDisciplinasExtras"></mat-form-field>
+        <mat-form-field appearance="outline" class="form-field"><mat-label>Horas TCC</mat-label><input matInput type="number" formControlName="horasTCC"></mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Disciplinas da Matriz</mat-label>
+        <mat-select formControlName="idsDisciplinas" multiple>
+          <mat-option *ngFor="let disc of disciplinas" [value]="disc.id">
+            {{disc.sigla}} - {{disc.nome}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </form>
+  </mat-card-content>
+
+  <mat-card-actions class="form-actions">
+    <button type="button" class="btn btn-secondary" routerLink="/matrizes">Cancelar</button>
+    <button type="submit" class="btn btn-primary" (click)="onSubmit()" [disabled]="!matrizForm.valid">Salvar</button>
+  </mat-card-actions>
+</mat-card>
