@@ -3,7 +3,7 @@ mat-nav-list {
   height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 0; /* Remove padding padrão que pode atrapalhar */
+  padding: 0;
 }
 
 /* Estilos para os links normais da navegação */
@@ -24,24 +24,34 @@ a.mat-mdc-list-item:hover {
   background-color: var(--primary-color-light);
   color: var(--primary-color-dark);
   font-weight: 500;
-  border-radius: 0; /* ADICIONE ESTA LINHA */
+  border-radius: 0;
 }
 
 
-/* --- AQUI A MÁGICA ACONTECE --- */
+/* --- SEÇÃO INFERIOR DO MENU --- */
 
-/* 1. Empurra o item de logout para o final do container */
-.logout-item {
+/* 1. Este container empurra todo o bloco (boas-vindas + sair) para o final */
+.nav-bottom-section {
   margin-top: auto;
 }
 
-/* 2. Estiliza o texto e ícone do item de logout para serem vermelhos */
+/* 2. Estilo para a mensagem de boas-vindas */
+.welcome-message {
+  padding: 14px;
+  font-size: 14px;
+  color: var(--text-color-light);
+  font-weight: bold;
+  text-align: center;
+  margin-right: 30px;
+}
+
+/* 3. Estilo para o link de Sair */
 .logout-item, .logout-item mat-icon {
-  color: var(--warn-color) !important; /* Usa a variável de cor de aviso (vermelho) */
+  color: var(--warn-color) !important;
   font-weight: 500;
 }
 
-/* 3. (Opcional) Adiciona um efeito de hover sutil para o item de logout */
+/* 4. (Opcional) Efeito de hover para o item de logout */
 .logout-item:hover {
-  background-color: rgba(244, 67, 54, 0.534) !important; /* Fundo vermelho bem claro */
+  background-color: rgba(244, 67, 54, 0.15) !important;
 }

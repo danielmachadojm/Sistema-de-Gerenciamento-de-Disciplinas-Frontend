@@ -22,11 +22,16 @@
     <span>Gerenciar Matrizes</span>
   </a>
 
+  <div class="nav-bottom-section">
+    <mat-divider></mat-divider>
+    <div class="welcome-message">
+      <span>Bem vindo(a), {{ userName }}</span>
+    </div>
 
-  <a mat-list-item (click)="logout()" style="cursor: pointer;" class="logout-item">
-    <mat-icon>exit_to_app</mat-icon>
-    <span>Sair do Sistema</span>
-  </a>
-  
+    <a mat-list-item (click)="logout()" style="cursor: pointer;" class="logout-item">
+      <mat-icon>exit_to_app</mat-icon>
+      <span>Sair do Sistema</span>
+    </a>
+  </div>
 
 </mat-nav-list>

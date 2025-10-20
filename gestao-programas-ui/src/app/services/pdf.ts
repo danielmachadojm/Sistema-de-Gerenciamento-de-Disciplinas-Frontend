@@ -60,8 +60,11 @@ export class PdfService {
             { content: 'DISCIPLINA', styles: { fontStyle: 'bold' } }
           ]],
           body: [[
-            `Nome: ${matriz.nome}\nHabilitação: ${matriz.habilitacao}\nTurno: ${matriz.turno}\nPeríodo: ${matriz.periodoIngresso}`,
-            `Nome: ${disciplina.nome} (${disciplina.sigla})\nCarga Horária: ${disciplina.cargaHoraria}h\nProfessor: ${matriz.nomeProfessorCoordenador}`
+            // LINHA CORRIGIDA (sem "Nome: ")
+            `${matriz.nome}\nHabilitação: ${matriz.habilitacao}\nTurno: ${matriz.turno}\nPeríodo: ${matriz.periodoIngresso}`,
+            
+            // LINHA CORRIGIDA (acessando o nome do professor corretamente)
+            `Nome: ${disciplina.nome} (${disciplina.sigla})\nCarga Horária: ${disciplina.cargaHoraria}h\nProfessor: ${matriz.professorCoordenador?.nomeCompleto}`
           ]]
         });
     lastY = (doc as any).lastAutoTable.finalY + 10;

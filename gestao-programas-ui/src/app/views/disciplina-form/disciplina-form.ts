@@ -39,8 +39,8 @@ export class DisciplinaFormComponent implements OnInit {
   disciplinaId: number | null = null;
 
   // Opções para os nossos selects
-  tipos: string[] = ['EAD', 'Presencial'];
-  classificacoes: string[] = ['Teórica', 'Prática', 'Estágio'];
+  tipos: string[] = ['EAD', 'PRESENCIAL'];
+  classificacoes: string[] = ['TEORICA', 'PRATICA', 'ESTAGIO'];
 
   constructor(
     private fb: FormBuilder,

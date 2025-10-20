@@ -5,68 +5,47 @@ import { Observable, of } from 'rxjs';
 export interface Disciplina {
   id?: number;
   sigla: string;
-  nome: string; 
+  nome: string;
   cargaHoraria: number;
-  tipo: 'EAD' | 'Presencial';
-  classificacao: 'Teórica' | 'Prática' | 'Estágio';
+  tipo: 'EAD' | 'PRESENCIAL';
+  classificacao: 'TEORICA' | 'PRATICA' | 'ESTAGIO';
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class DisciplinaService {
-  private apiUrl = 'URL_DA_SUA_API/disciplinas';
-
-  // Dados falsos para teste
-  private mockDisciplinas: Disciplina[] = [
-    { id: 1, sigla: 'CALC1', nome: 'Cálculo I', cargaHoraria: 90, tipo: 'Presencial', classificacao: 'Teórica' },
-    { id: 2, sigla: 'ALG1', nome: 'Algoritmos e Estrutura de Dados', cargaHoraria: 120, tipo: 'Presencial', classificacao: 'Prática' },
-    { id: 3, sigla: 'BD1', nome: 'Banco de Dados I', cargaHoraria: 90, tipo: 'EAD', classificacao: 'Teórica' }
-  ];
+  private apiUrl = 'http://localhost:8081/disciplinas';
 
   constructor(private http: HttpClient) { }
 
   getDisciplinas(): Observable<Disciplina[]> {
-    // return this.http.get<Disciplina[]>(this.apiUrl); // <- CÓDIGO REAL
-    return of(this.mockDisciplinas);
+    return this.http.get<Disciplina[]>(this.apiUrl);
   }
 
   getDisciplinaById(id: number): Observable<Disciplina> {
-    // return this.http.get<Disciplina>(`${this.apiUrl}/${id}`); // <- CÓDIGO REAL
-    const disciplina = this.mockDisciplinas.find(d => d.id === id)!;
-    return of(disciplina);
+    return this.http.get<Disciplina>(`${this.apiUrl}/${id}`);
   }
 
   createDisciplina(disciplina: Disciplina): Observable<Disciplina> {
-    // return this.http.post<Disciplina>(this.apiUrl, disciplina); // <- CÓDIGO REAL
-    const newId = Math.max(0, ...this.mockDisciplinas.map(d => d.id!)) + 1;
-    const newDisciplina = { ...disciplina, id: newId };
-    this.mockDisciplinas.push(newDisciplina);
-    return of(newDisciplina);
+    return this.http.post<Disciplina>(this.apiUrl, disciplina);
   }
 
   updateDisciplina(id: number, disciplina: Disciplina): Observable<Disciplina> {
-    // return this.http.put<Disciplina>(`${this.apiUrl}/${id}`, disciplina); // <- CÓDIGO REAL
-    const index = this.mockDisciplinas.findIndex(d => d.id === id);
-    if (index > -1) {
-      this.mockDisciplinas[index] = { ...disciplina, id };
-    }
-    return of(this.mockDisciplinas[index]);
+    return this.http.put<Disciplina>(`${this.apiUrl}/${id}`, disciplina);
   }
 
   deleteDisciplina(id: number): Observable<any> {
-    // return this.http.delete(`${this.apiUrl}/${id}`); // <- CÓDIGO REAL
-    this.mockDisciplinas = this.mockDisciplinas.filter(d => d.id !== id);
-    return of({});
+    return this.http.delete(`${this.apiUrl}/${id}`);
   }
 
-  //BUSCAR VÁRIAS DISCIPLINAS
+  // <<< MÉTODO CORRIGIDO >>>
+  // Busca várias disciplinas por uma lista de IDs
   getDisciplinasByIds(ids: number[]): Observable<Disciplina[]> {
-    // Na nossa simulação, usamos 'filter' e 'includes' para encontrar
-    // todas as disciplinas cujo ID está na lista de IDs fornecida.
-    const disciplinasFiltradas = this.mockDisciplinas.filter(
-      disciplina => ids.includes(disciplina.id!)
-    );
-    return of(disciplinasFiltradas);
+    if (!ids || ids.length === 0) {
+      return of([]); // Retorna um array vazio se não houver IDs
+    }
+    // Chama o novo endpoint no back-end
+    return this.http.post<Disciplina[]>(`${this.apiUrl}/by-ids`, ids);
   }
 }
