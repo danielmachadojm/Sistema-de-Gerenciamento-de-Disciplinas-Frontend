@@ -13,6 +13,12 @@
     <div class="form-field">
       <label for="periodoIngresso">Período de Ingresso:</label>
       <input id="periodoIngresso" type="text" formControlName="periodoIngresso" placeholder="Ex: 2025.1">
+      
+      <div *ngIf="matrizForm.get('periodoIngresso')?.invalid && matrizForm.get('periodoIngresso')?.touched" class="error-message">
+        <div *ngIf="matrizForm.get('periodoIngresso')?.errors?.['pattern']">
+          Apenas números e pontos são permitidos.
+        </div>
+      </div>
     </div>
 
     <div class="form-field">
@@ -33,7 +39,9 @@
 
     <div class="form-field">
       <label for="campus">Campus:</label>
-      <input id="campus" type="text" formControlName="campus">
+      <select id="campus" formControlName="campus">
+         <option *ngFor="let c of campusOpcoes" [value]="c">{{c}}</option>
+      </select>
     </div>
 
     <div class="form-field">

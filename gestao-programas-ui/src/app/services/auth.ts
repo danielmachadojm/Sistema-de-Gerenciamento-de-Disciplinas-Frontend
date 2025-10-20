@@ -7,44 +7,37 @@ import { Observable, of, throwError, tap } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'URL_DA_SUA_API/login';
+  // URL ajustada para o endpoint de login real
+  private apiUrl = 'http://localhost:8081/autenticacao/login';
 
   constructor(private http: HttpClient, private router: Router) { }
 
   login(credentials: {email: string, pass: string}): Observable<any> {
-    // SIMULAÇÃO: senha 'admin' -> perfil ADMIN, senha 'prof' -> perfil PROFESSOR
-    if (credentials.pass === 'admin' || credentials.pass === 'prof') {
-      const role = credentials.pass === 'admin' ? 'ADMIN' : 'PROFESSOR';
-      const fakeToken = `meu-token-falso-para-${role}`;
+    // O DTO de login no back-end espera 'nomeUsuario' e 'senha'
+    const loginData = {
+      nomeUsuario: credentials.email,
+      senha: credentials.pass
+    };
 
-      // Confirma que estamos salvando o token E o perfil
-      localStorage.setItem('authToken', fakeToken);
-      localStorage.setItem('userRole', role);
+    // Chamada HTTP real para o back-end
+    return this.http.post<any>(this.apiUrl, loginData).pipe(
+      tap(response => {
+        // A API retorna "token" e "papel". Salvamos no localStorage.
+        localStorage.setItem('authToken', response.token);
+        localStorage.setItem('userRole', response.papel); // O back-end retorna 'papel'
 
-      // Se for um professor, simulamos que é o professor com ID = 1
-      if (role === 'PROFESSOR') {
-        localStorage.setItem('professorId', '1'); 
-      }
-
-      return of({ token: fakeToken, role: role });
-    } else {
-      return throwError(() => new Error('Credenciais inválidas'));
-    }
+        // Se a resposta da API incluir o professorId, nós o salvamos
+        if (response.professorId) {
+          localStorage.setItem('professorId', response.professorId.toString());
+        }
+      })
+    );
   }
-
-    // --- CÓDIGO REAL PARA QUANDO A API ESTIVER PRONTA (DEIXE COMENTADO POR ENQUANTO) ---
-    // return this.http.post<any>(this.apiUrl, credentials).pipe(
-    //   tap(response => {
-    //     // A API geralmente retorna um "token" e o perfil do usuário.
-    //     localStorage.setItem('authToken', response.token);
-    //     localStorage.setItem('userRole', response.role);
-    //   })
-    // );
-  
 
   logout(): void {
     localStorage.removeItem('authToken');
     localStorage.removeItem('userRole');
+    localStorage.removeItem('professorId'); // Limpa o ID do professor também
     this.router.navigate(['/login']);
   }
 
@@ -52,25 +45,20 @@ export class AuthService {
     return !!localStorage.getItem('authToken');
   }
 
-  // Confirma que este método existe para ler o perfil salvo
   getUserRole(): string | null {
     return localStorage.getItem('userRole');
   }
 
-  // Retorna o ID do professor logado, ou null se não houver
   getLoggedInProfessorId(): number | null {
     const id = localStorage.getItem('professorId');
     return id ? Number(id) : null;
   }
 
-  // Retorna true se o perfil do usuário for 'ADMIN', caso contrário, false.
   isAdmin(): boolean {
     return this.getUserRole() === 'ADMIN';
   }
 
-  // Retorna true se o perfil do usuário for 'PROFESSOR', caso contrário, false.
   isProfessor(): boolean {
     return this.getUserRole() === 'PROFESSOR';
   }
-
 }

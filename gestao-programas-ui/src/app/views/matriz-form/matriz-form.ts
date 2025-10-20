@@ -1,30 +1,30 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms'; 
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-import { MatSelectModule } from '@angular/material/select'; 
+import { MatSelectModule } from '@angular/material/select';
 
-import { Matriz, MatrizService } from '../../services/matriz'; 
-import { Professor, ProfessorService } from '../../services/professor'; 
-import { Disciplina, DisciplinaService } from '../../services/disciplina'; 
+import { Matriz, MatrizService } from '../../services/matriz';
+import { Professor, ProfessorService } from '../../services/professor';
+import { Disciplina, DisciplinaService } from '../../services/disciplina';
 
 @Component({
   selector: 'app-matriz-form',
   standalone: true,
-    imports: [ 
-    CommonModule, 
-    ReactiveFormsModule, 
-    RouterLink, 
-    MatCardModule, 
-    MatFormFieldModule, 
-    MatInputModule, 
-    MatButtonModule, 
-    MatSelectModule 
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterLink,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatSelectModule
   ],
   templateUrl: './matriz-form.html',
   styleUrls: ['./matriz-form.css']
@@ -35,8 +35,9 @@ export class MatrizFormComponent implements OnInit {
   matrizId: number | null = null;
   professores: Professor[] = [];
   disciplinas: Disciplina[] = [];
-  turnos: string[] = ['Matutino', 'Vespertino', 'Noturno'];
-  habilitacoes: string[] = ['Licenciatura', 'Bacharelado', 'Tecnólogo'];
+  turnos: string[] = ['MATUTINO', 'VESPERTINO', 'NOTURNO'];
+  habilitacoes: string[] = ['LICENCIATURA', 'BACHARELADO', 'TECNOLOGO'];
+  campusOpcoes: string[] = ['PITUAÇU', 'CAMAÇARI'];
 
   constructor(
     private fb: FormBuilder,
@@ -49,9 +50,9 @@ export class MatrizFormComponent implements OnInit {
     // INICIALIZAÇÃO DO FORMULÁRIO
     this.matrizForm = this.fb.group({
       nome: ['', Validators.required],
-      periodoIngresso: ['', Validators.required],
+      periodoIngresso: ['', [Validators.required, Validators.pattern('^[\\d.]+$')]],
       turno: ['', Validators.required],
-      campus: ['', Validators.required], 
+      campus: ['', Validators.required],
       habilitacao: ['', Validators.required],
       horasAtividadesComp: ['', [Validators.required, Validators.min(0)]],
       horasDisciplinasObrig: ['', [Validators.required, Validators.min(0)]],
@@ -69,9 +70,23 @@ export class MatrizFormComponent implements OnInit {
       if (params['id']) {
         this.isEditMode = true;
         this.matrizId = +params['id'];
-        
+
         this.matrizService.getMatrizById(this.matrizId).subscribe((data: Matriz) => {
-         this.matrizForm.patchValue(data);
+          // Preenche todos os campos que têm nomes correspondentes
+          this.matrizForm.patchValue(data);
+
+          // Se os dados e o professor coordenador existirem...
+          // Se os dados e o professor coordenador existirem...
+          if (data && data.professorCoordenador) {
+            // Primeiro, pegamos o controle do formulário
+            const professorControl = this.matrizForm.get('idProfessorCoordenador');
+
+            // AGORA, VERIFICAMOS SE O CONTROLE FOI ENCONTRADO
+            if (professorControl) {
+              // Apenas se o controle existir, definimos o seu valor
+              professorControl.setValue(data.professorCoordenador.id);
+            }
+          }
         });
       }
     });
@@ -86,29 +101,29 @@ export class MatrizFormComponent implements OnInit {
     });
   }
 
-  
+
   onSubmit(): void {
-  if (this.matrizForm.invalid) {
-    return;
+    if (this.matrizForm.invalid) {
+      return;
+    }
+
+    const dadosParaSalvar = { ...this.matrizForm.value };
+
+    const professorSelecionado = this.professores.find(
+      prof => prof.id === Number(dadosParaSalvar.idProfessorCoordenador)
+    );
+
+    if (professorSelecionado) {
+      dadosParaSalvar.nomeProfessorCoordenador = professorSelecionado.nomeCompleto;
+    }
+
+    const action = this.isEditMode
+      ? this.matrizService.updateMatriz(this.matrizId!, dadosParaSalvar)
+      : this.matrizService.createMatriz(dadosParaSalvar);
+
+    action.subscribe(() => {
+      alert(`Matriz ${this.isEditMode ? 'atualizada' : 'criada'} com sucesso!`);
+      this.router.navigate(['/matrizes']);
+    });
   }
-
-  const dadosParaSalvar = { ...this.matrizForm.value };
-
-  const professorSelecionado = this.professores.find(
-    prof => prof.id === Number(dadosParaSalvar.idProfessorCoordenador)
-  );
-
-  if (professorSelecionado) {
-    dadosParaSalvar.nomeProfessorCoordenador = professorSelecionado.nomeCompleto;
-  }
-
-  const action = this.isEditMode 
-    ? this.matrizService.updateMatriz(this.matrizId!, dadosParaSalvar)
-    : this.matrizService.createMatriz(dadosParaSalvar);
-
-  action.subscribe(() => {
-    alert(`Matriz ${this.isEditMode ? 'atualizada' : 'criada'} com sucesso!`);
-    this.router.navigate(['/matrizes']);
-  });
-}
 }
